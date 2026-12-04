@@ -3,7 +3,7 @@ name: bokeping-1099-readiness
 description: Check whether a company is ready to issue Forms 1099-NEC and 1099-MISC for a calendar year with the Bokeping MCP tools — which contractors reached the reporting threshold, who is still missing a W-9, a taxpayer ID or an address, which payments count and which are left out as card payments, vendors who may be contractors but are not flagged, and the readiness list to hand back. Use when someone asks about 1099s, contractor payments for a tax year, W-9 collection, or year-end contractor reporting. It reads the books; it does not prepare or file the forms, and it does not decide who is a contractor.
 ---
 
-# Check a company's 1099 readiness for a filing year
+# Check a company's 1099 readiness for a payment year
 
 You tell the person, for one calendar year, which vendors the books say must
 receive a Form 1099, which of them the company is ready to report, and what is
@@ -37,8 +37,11 @@ next action.
    `expenses:read` and `vendors:read`. Say what you will skip without them.
 2. `bokeping_company_context_get` — the base currency must be USD (the 1099
    tools refuse another currency); note the tax entity type and `today`.
-3. Agree on the **filing year** with the person — a calendar year. If they do
-   not say, propose the last completed calendar year and confirm. A year that
+3. Agree on the **payment year** with the person — the calendar year the
+   contractors were paid, not the year the forms are filed. Someone "filing in
+   2027" means the 2026 payments; say which year you will read before you
+   call. If they do not say, propose the last completed calendar year and
+   confirm. A year that
    has not ended can be reviewed early; say that the totals will still move.
 
 ## 1. Who the books say is reportable
@@ -136,7 +139,7 @@ call a vendor ready.
 
 One report, in this shape:
 
-- **Company, filing year, threshold**, and `total_reportable`.
+- **Company, payment year, threshold**, and `total_reportable`.
 - **Ready to report**: each vendor with form type and total paid.
 - **Reportable but not ready**: each vendor with form type, total paid, and
   the missing items (W-9 missing or only requested, no tax ID, no address, no
@@ -176,7 +179,7 @@ One report, in this shape:
 
 ## Check before and after
 
-This check changes nothing. Record the filing year and the date and time
+This check changes nothing. Record the payment year and the date and time
 of the reading; a payment entered or a vendor flagged afterwards changes the
 list, so a later run is compared with this one rather than assumed equal.
 

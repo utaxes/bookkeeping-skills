@@ -54,8 +54,11 @@ you propose, and what you changed.
    Only one draft per account exists at a time.
 2. No draft: `bokeping_bank_reconciliation_create` with `account_id`,
    `statement_date`, `statement_balance`. The preview shows the beginning
-   balance (the last completed statement's ending balance, or the opening
-   balance). If it disagrees with the statement's beginning balance, stop
+   balance at that statement date (the last completed statement's ending
+   balance plus any opening balance dated after it and on or before this
+   statement date; for a first reconciliation, the opening balance when it
+   is dated on or before this statement date). If it disagrees with the
+   statement's beginning balance, stop
    and say so — something already reconciled has changed, and that is the
    first thing to explain.
 3. Confirm with the person, then call again with the `confirmation_code`.
@@ -196,7 +199,9 @@ else you do moves it — say so.
 
 ## Version
 
-- Version 1 (2026-10-16). Maintainer: Bokeping MCP.
+- Version 1 (2026-10-16). 2026-11-16: the create preview's beginning
+  balance is read at the statement date, so an opening balance dated after
+  it is not in it. Maintainer: Bokeping MCP.
 - Works with: Bokeping MCP from 2026-10-16 (the six reconciliation write
   tools — create, update, clear, adjustment, complete, revert — and
   `bokeping_bank_reconciliation_transactions_list`). Scopes: `banking:read`
