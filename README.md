@@ -1,4 +1,4 @@
-# Bokeping Skills
+# Bookkeeping Skills
 
 - **Website:** [https://bokeping.com](https://bokeping.com)
 - **MCP server:** [https://app.bokeping.com/mcp](https://app.bokeping.com/mcp)
