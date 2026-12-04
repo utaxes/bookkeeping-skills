@@ -159,7 +159,7 @@ questions for the client (old balances, large journals, unusual accounts).
   books of its own; a company that already has transactions is a different
   conversation.
 - To issue 1099s: the 1099 readiness check (`Bokeping: Check 1099 readiness
-  for a filing year`).
+  for a payment year`).
 - To clear the lines waiting in the bank feed: the bank feed review playbook
   (`Bokeping: Review the bank feed and suggest categories`) — with
   `banking:write` it records a

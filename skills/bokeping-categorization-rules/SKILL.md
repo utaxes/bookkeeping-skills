@@ -88,8 +88,11 @@ Make each part precise:
 - **Assignment**: `assign_category` (`expense`, `deposit`, `transfer`,
   `credit_card_payment`, `credit_card_credit`, `check`) and
   `assign_account_id` from `bokeping_accounts_list` — never the bank account
-  itself; a receivable or payable account needs `assign_contact_id`.
-  Optionally `assign_payee` and `assign_memo`.
+  itself, and never Accounts Receivable or Accounts Payable: a bank line
+  cannot be categorized to them, so the preview blocks such a rule
+  (`CATEGORIZE_OFFSET_ACCOUNT_SUBLEDGER_RESTRICTED`). Customer receipts and
+  vendor payments are matched or recorded as payments, not ruled.
+  Optionally `assign_contact_id`, `assign_payee` and `assign_memo`.
 
 ## 3. Preview, then save
 
@@ -183,7 +186,9 @@ posted and no account balance moves; say so.
 
 ## Version
 
-- Version 1 (2026-10-16). Maintainer: Bokeping MCP.
+- Version 1 (2026-10-16). 2026-11-16: no rule assigns Accounts Receivable
+  or Accounts Payable — bank categorization refuses them since 2026-11-11.
+  Maintainer: Bokeping MCP.
 - Works with: Bokeping MCP from 2026-10-16 (`bokeping_bank_rules_list`,
   `bokeping_bank_rule_create`). Scopes: `banking:read` required;
   `accounts:read` and `bank_rules:write` optional.

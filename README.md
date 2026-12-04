@@ -2,6 +2,8 @@
 
 - **Website:** [https://bokeping.com](https://bokeping.com)
 - **MCP server:** [https://app.bokeping.com/mcp](https://app.bokeping.com/mcp)
+- **What the assistant can and cannot do:** [bokeping.com/products/ai-assistant](https://bokeping.com/products/ai-assistant/)
+- **Skills guide:** [bokeping.com/help/ai-assistant/use-ai-skills](https://bokeping.com/help/ai-assistant/use-ai-skills/)
 
 Ready-made playbooks that let an AI assistant do careful bookkeeping review
 work in [Bokeping](https://bokeping.com) through the Bokeping MCP server. You
@@ -16,7 +18,9 @@ never do on your behalf. A request like "check my books" then gets the same
 careful review every time.
 
 The skills read your books through the Bokeping MCP tools, so you need a
-Bokeping account and a connected AI app. They follow the open
+Bokeping account and a connected AI app. The connection is included with the
+Standard and Pro plans and with the free Pro trial, which needs no credit
+card ([pricing](https://bokeping.com/pricing/#pro-trial)). They follow the open
 [Agent Skills](https://agentskills.io) format and work in Claude, Claude
 Code, Codex and other apps that load skills.
 
@@ -91,7 +95,7 @@ with your team. It still needs the Bokeping connection to read the books.
 **Claude Code, as a plugin:**
 
 ```bash
-claude plugin marketplace add utaxes/bokeping-skills
+claude plugin marketplace add utaxes/bookkeeping-skills
 claude plugin install bokeping@bokeping-skills
 ```
 
@@ -101,9 +105,9 @@ Skills from the plugin run as `/bokeping:<skill>`, for example
 **Claude Code, as personal skills:**
 
 ```bash
-git clone https://github.com/utaxes/bokeping-skills.git
+git clone https://github.com/utaxes/bookkeeping-skills.git
 mkdir -p ~/.claude/skills
-cp -R bokeping-skills/skills/bokeping-* ~/.claude/skills/
+cp -R bookkeeping-skills/skills/bokeping-* ~/.claude/skills/
 ```
 
 For one project only, copy them into `.claude/skills/` in that project.
@@ -150,4 +154,4 @@ acting on it, and confirm the figures in Bokeping.
 ## License
 
 [Apache License 2.0](LICENSE). "Bokeping" and its logo are trademarks of
-uTaxes LLC and are not covered by the license; see [NOTICE](NOTICE).
+UTAXES, LLC and are not covered by the license; see [NOTICE](NOTICE).
