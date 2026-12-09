@@ -81,10 +81,16 @@ Do this once per account, before placing any line.
    `status: "posted"` and a window of the last twelve months (or further
    back, if the queue is old). Each posted line shows `payee`,
    `description`, `merchant_name`, `categorized_account_name`,
-   `categorized_account_id`, `contact_display_name` and
-   `transaction_type`. Group them by payee (or merchant name when the payee
-   is empty): that is the company's own precedent, and it outranks any
-   general idea of what a merchant sells.
+   `categorized_account_id`, `categorized_account_root_type`,
+   `contact_display_name` and `categorized_transaction_type`. The type
+   names the bank document, not the account: money out to any category
+   account is `expense`. What the account is reads in
+   `categorized_account_root_type` — an owner's draw filed under an equity
+   account is type `expense` and is not an expense. A split line
+   (`is_split`) names no account: it went to several, so it is not a
+   precedent for any one of them. Group the rest by payee (or
+   merchant name when the payee is empty): that is the company's own
+   precedent, and it outranks any general idea of what a merchant sells.
 2. `bokeping_accounts_list` with `active: true` — the chart of accounts.
    You may only suggest accounts that are on it. Note which accounts are
    income or expense categories, and which are the company's own bank,
